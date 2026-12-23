@@ -1,58 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Interactive Engineering Ladders</title>
-    <link href="dist.css" rel="stylesheet">
-    <script src="https://unpkg.com/konva@8.3.5/konva.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Engineering ladders</title>
+<meta name="description" content="Drag the five corners of the engineering pentagon and share your shape.">
+<meta name="theme-color" content="#fff3d4">
+<meta property="og:title" content="What’s your engineering shape?">
+<meta property="og:description" content="Drag five corners. Share your shape.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ladders-b021-review.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
 </head>
 <body>
-<section class="body-font mx-auto">
-    <div class="container mx-auto flex px-5 pt-12 items-center justify-center flex-col">
-        <div class="text-center lg:w-2/3 w-full">
-            <h1 class="text-gray-600 title-font sm:text-4xl text-3xl mb-4 font-medium text-gray-900">Interactive Engineering Ladders</h1>
-            <p class="text-gray-600 mb-8 leading-relaxed">This is an interactive version of the pentagon introduced by Jorge Fioranelli.
-                You can see his work and more details here:
-                <a href="https://www.engineeringladders.com" class="text-blue-700" target="_blank">www.engineeringladders.com</a>
-            </p>
-            <button onclick="copyUrl()" class="flex mx-auto text-white bg-indigo-400 border-0 py-1 px-6 focus:outline-none hover:bg-indigo-600 rounded text-lg">Share</button>
-            <span id="copied" class="m-2" style="display: none;">Copied</span>
-        </div>
+<header class="top">
+  <a class="sign" href="https://muratyuksel.net/" aria-label="Murat Yüksel">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="19" r="7"/><circle cx="44" cy="19" r="7"/><path d="M12 30a20 20 0 0 0 40 0h-9a11 11 0 0 1-22 0Z"/></svg>
+  </a>
+  <span class="tag">Engineering ladders</span>
+</header>
+
+<main class="stage">
+  <div class="head">
+    <h1 id="title">What’s your <em>shape?</em></h1>
+    <p class="readout" aria-hidden="true"><span class="r-axis"></span><span class="r-word"></span></p>
+    <p class="hint" aria-hidden="true">Drag the corners<svg viewBox="0 0 60 50"><path d="M6 6c20 2 38 12 44 34M50 40l-12-4M50 40l3-12"/></svg></p>
+  </div>
+
+  <div class="chart" id="chartbox">
+    <svg id="chart" viewBox="-470 -490 940 930" role="group" aria-labelledby="title" aria-describedby="kbd"></svg>
+  </div>
+
+  <div class="side">
+    <div class="chip" id="chip" hidden>
+      <span class="swatch" aria-hidden="true"></span><span>Shared shape</span>
+      <button type="button" id="unghost" aria-label="Hide shared shape">×</button>
     </div>
-</section>
-<section class="row-auto w-full px-5 py-6" style="text-align: -webkit-center;">
-    <div id="canvas-container" style="width: 600px; height: 600px;"></div>
-</section>
-<section class="row-auto w-full px-5 py-6" style="text-align: -webkit-center;">
-    <div class="container mx-auto flex px-5 py-24 md:flex-row flex-col items-center text-center">
-        <div class="lg:flex-grow md:w-1/2 lg:pr-12 md:pr-12 flex flex-col md:items-start md:text-left mb-16 md:mb-0 items-center text-center">
-            <a href="/?influence=team&people=manages&system=owns&process=adjusts&technology=evangelizes" class="button text-white bg-indigo-500 hover:bg-indigo-600">Engineering Manager 5</a>
-            <a href="/?influence=team&people=manages&system=evolves&process=defines&technology=evangelizes" class="button text-white bg-indigo-600 hover:bg-indigo-700">Engineering Manager 6</a>
-            <a href="/?influence=multiple-teams&people=manages&system=evolves&process=defines&technology=evangelizes" class="button text-white bg-indigo-700 hover:bg-indigo-800">Engineering Manager 7</a>
-        </div>
-        <div class="lg:flex-grow md:w-1/2 lg:pr-12 md:pr-12 flex flex-col md:items-start md:text-left mb-16 md:mb-0 items-center text-center">
-            <a href="/?influence=multiple-teams&people=coordinates&system=designs&process=adjusts&technology=specializes" class="button text-white bg-emerald-500 hover:bg-emerald-600">Technical Program Manager 4</a>
-            <a href="/?influence=multiple-teams&people=coordinates&system=designs&process=defines&technology=specializes" class="button text-white bg-emerald-600 hover:bg-emerald-700">Technical Program Manager 5</a>
-            <a href="/?influence=company&people=manages&system=owns&process=defines&technology=specializes" class="button text-white bg-emerald-700 hover:bg-emerald-800">Technical Program Manager 6</a>
-            <a href="/?influence=community&people=manages&system=evolves&process=defines&technology=specializes" class="button text-white bg-emerald-800 hover:bg-emerald-900">Technical Program Manager 7</a>
-        </div>
-        <div class="lg:flex-grow md:w-1/2 lg:pr-12 md:pr-12 flex flex-col md:items-start md:text-left mb-16 md:mb-0 items-center text-center">
-            <a href="/?influence=subsystem&people=coordinates&system=owns&process=adjusts&technology=specializes" class="button text-white bg-amber-500 hover:bg-amber-600">Tech Lead 4</a>
-            <a href="/?influence=team&people=coordinates&system=evolves&process=defines&technology=evangelizes" class="button text-white bg-amber-600 hover:bg-amber-700">Tech Lead 5</a>
-            <a href="/?influence=multiple-teams&people=coordinates&system=leads&process=defines&technology=masters" class="button text-white bg-amber-700 hover:bg-amber-800">Tech Lead 6</a>
-            <a href="/?influence=company&people=coordinates&system=leads&process=defines&technology=masters" class="button text-white bg-amber-800 hover:bg-amber-900">Tech Lead 7</a>
-        </div>
-        <div class="lg:flex-grow md:w-1/2 lg:pr-12 md:pr-12 flex flex-col md:items-start md:text-left mb-16 md:mb-0 items-center text-center">
-            <a href="/?influence=subsystem&people=learns&system=enhances&process=follows&technology=adopts" class="button text-white bg-green-300 hover:bg-green-400">Developer 1</a>
-            <a href="/?influence=subsystem&people=supports&system=designs&process=enforces&technology=adopts" class="button text-white bg-green-400 hover:bg-green-500">Developer 2</a>
-            <a href="/?influence=team&people=supports&system=designs&process=challenges&technology=specializes" class="button text-white bg-green-500 hover:bg-green-600">Developer 3</a>
-            <a href="/?influence=team&people=mentors&system=owns&process=challenges&technology=evangelizes" class="button text-white bg-green-500 hover:bg-green-600">Developer 4</a>
-            <a href="/?influence=multiple-teams&people=mentors&system=evolves&process=adjusts&technology=masters" class="button text-white bg-green-600 hover:bg-green-700">Developer 5</a>
-            <a href="/?influence=company&people=mentors&system=leads&process=adjusts&technology=creates" class="button text-white bg-green-700 hover:bg-green-800">Developer 6</a>
-            <a href="/?influence=community&people=mentors&system=leads&process=adjusts&technology=creates" class="button text-white bg-green-800 hover:bg-green-900">Developer 7</a>
-        </div>
+    <div class="actions">
+      <button type="button" id="share" class="primary">Share image</button>
+      <button type="button" id="copy">Copy link</button>
     </div>
-</section>
-<script src="js/interaction.js"></script>
+    <p class="toast" id="toast" role="status"></p>
+  </div>
+  <p id="kbd" class="sr">Each corner is a slider. Use the arrow keys to change its level.</p>
+  <noscript><p class="nojs">This page needs JavaScript to draw the pentagon.</p></noscript>
+</main>
+
+<footer>
+  <p>Based on <a href="https://www.engineeringladders.com/" rel="noopener">Engineering Ladders</a> by Jorge Fioranelli</p>
+  <p><a href="https://muratyuksel.net/">Murat Yüksel</a> · <a href="https://github.com/muratyukselnet/interactive-engineering-ladders" rel="noopener">Code</a></p>
+</footer>
 </body>
 </html>

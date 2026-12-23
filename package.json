@@ -1,8 +1,15 @@
 {
-  "devDependencies": {
-    "tailwindcss": "^3.1.7"
+  "name": "interactive-engineering-ladders",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "serve": "node tests/serve.mjs",
+    "test": "node tests/smoke.mjs chromium && node tests/smoke.mjs webkit",
+    "screens": "node tests/screens.mjs",
+    "deploy:staging": "sh scripts/deploy-staging.sh"
   },
-  "dependencies": {
-    "@tailwindcss/forms": "^0.5.2"
+  "devDependencies": {
+    "playwright": "1.66.1"
   }
 }

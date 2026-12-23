@@ -1,2 +1,5 @@
 .idea
+.attic/
 node_modules
+test-results/
+.wrangler/
