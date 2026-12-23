@@ -22,7 +22,8 @@ const step = (name) => { passed++; console.log(`  ok ${passed} ${name}`); };
 function watch(page) {
   page.on('console', m => { if (m.type() === 'error' && !(m.location().url || '').includes('/nope')) problems.push(`console: ${m.text()}`); });
   page.on('pageerror', e => problems.push(`pageerror: ${e.message}`));
-  page.on('requestfailed', r => problems.push(`requestfailed: ${r.url()} ${r.failure()?.errorText}`));
+  // WebKit cancels in-flight font fetches when a test navigates away; that is not a site error.
+  page.on('requestfailed', r => { const e = r.failure()?.errorText || ''; if (!/cancel|abort/i.test(e)) problems.push(`requestfailed: ${r.url()} ${e}`); });
   page.on('response', r => { if (r.status() >= 400 && !r.url().includes('/nope')) problems.push(`http ${r.status()}: ${r.url()}`); });
 }
 async function settled(page) {
