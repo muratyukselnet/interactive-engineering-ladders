@@ -7,7 +7,8 @@
     "serve": "node tests/serve.mjs",
     "test": "node tests/smoke.mjs chromium && node tests/smoke.mjs webkit",
     "screens": "node tests/screens.mjs",
-    "deploy:staging": "sh scripts/deploy-staging.sh"
+    "deploy:staging": "sh scripts/deploy-staging.sh",
+    "deploy:prod": "sh scripts/deploy-prod.sh"
   },
   "devDependencies": {
     "playwright": "1.66.1"
